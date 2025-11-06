@@ -1,0 +1,113 @@
+<div class="container-fluid font_family">
+  <div class="card p-4 mt-4 shadow-lg">
+    <div class="row">
+
+      <div class="gov-page-header">
+        <h2><i class="bx bx-file"></i> State Nodal Agency (SNA)</h2>
+      </div>
+
+    </div>
+    <div class="row">
+      <div class="col-md-4 py-3">
+        <input type="text" class="form-control rounded-pill" placeholder="Search By DDO Name / DDO Code"
+          [(ngModel)]="searchText" (input)="filterData()" />
+      </div>
+      <div class="form-group  col-md-2 py-4">
+      </div>
+      <div class="col-md-6 mt-3">
+        <button class="btn background_color btn-sm rounded-pill ms-2 theme-gradient" (click)="exportToPDF()">
+          <i class="fa fa-file-pdf-o"></i> Export to PDF
+        </button>
+        <button class="btn background_color btn-sm rounded-pill ms-2 theme-gradient" (click)="exportToExcel()">
+          <i class="fa fa-file-excel-o"></i> Export to Excel
+        </button>
+
+      </div>
+      <div class="col-md-12 text-end font_sithousnd">
+        (₹ In Thousands)
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+          <thead>
+            <tr>
+              <!-- <th (click)="sortData('sno')" >
+          S.No
+        </th>
+        <th (click)="sortData('dept')">
+          DDO Code <i class='bx bx-sort-alt-2'></i>
+        </th>
+        <th (click)="sortData('head')">
+          DDO Name <i class='bx bx-sort-alt-2'></i>
+        </th>
+        <th>SNA</th> -->
+              <th>S.No</th>
+              <th>DDO Code</th>
+              <th>DDO Name</th>
+              <th>SNA</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of paginatedData; let i = index">
+              <td>{{ item.sno }}</td>
+              <td>{{ item.dept }}</td>
+              <td>{{ item.head }}</td>
+              <td>
+                <input type="checkbox" class="form-check toggle-switch " (change)="onCheckboxChange(item, $event)" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-md-8"></div>
+      <div class="col-md-4 text-end">
+        <nav class="mt-3 apple-pagination">
+          <ul class="pagination">
+
+            <!-- First -->
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="changePage(1)">⏮</button>
+            </li>
+
+            <!-- Previous -->
+            <li class="page-item " [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="changePage(currentPage - 1)">‹</button>
+            </li>
+
+            <!-- Page Numbers -->
+            <li class="page-item" *ngFor="let page of totalPagesArray" [class.active]="page === currentPage">
+              <button class="page-link th" (click)="changePage(page)">
+                {{ page }}
+              </button>
+            </li>
+
+            <!-- Next -->
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="changePage(currentPage + 1)">›</button>
+            </li>
+
+            <!-- Last -->
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="changePage(totalPages)">⏭</button>
+            </li>
+
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 📍 Pagination -->
+
+
+
+
+
+
+
+
+  </div>

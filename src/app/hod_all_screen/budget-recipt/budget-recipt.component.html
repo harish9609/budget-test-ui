@@ -1,0 +1,161 @@
+<div class="container-fluid">
+  <div class="card p-4 mt-4 shadow-lg">
+    <div class="row">
+      <div class="gov-page-header">
+        <h2><i class="bx bx-file"></i> Receipt Budget Preperation</h2>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label required">Financial Year </label>
+        <select class="custom-select">
+          <option value="" disabled selected>Financial Year </option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Financial Year </label>
+        <select class="custom-select">
+          <option value="" disabled selected>Demand Code </option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Financial Year </label>
+        <select class="custom-select">
+          <option value="" disabled selected>Major Head</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3 mt-1">
+        <br>
+        <div class="d-flex align-items-center">
+          <button class="btn theme-gradient text-white btn-sm d-flex align-items-center gap-2 px-3"
+            (click)="onSearch()">
+            <i class='bx bx-search-alt-2 fs-5'></i>
+            <span>Search</span>
+          </button>
+
+          <button class="btn btn-danger btn-sm text-white d-flex align-items-center gap-2 px-3 ms-2">
+            <i class='bx bx-reset fs-5'></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4 ">
+
+      <div class="col-8"></div>
+      <div class="col-md-4 mb-2">
+        <input type="text" class="form-control rounded-pill" placeholder="Search By DDO Name / DDO Code" />
+      </div>
+      <div class="col-md-12 text-end font_sithousnd">
+        (₹ In Thousands)
+      </div>
+      <div class="table-responsive" *ngIf="showTable">
+        <table class="table table-bordered align-middle text-center table-striped">
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>Major Head</th>
+              <th>Sub Major Head</th>
+              <th>Minor Head</th>
+              <th>Receiving Major Head</th>
+              <th>Sub Head</th>
+              <th>Detail Head</th>
+              <th>Accounts <br> [2024–2025]</th>
+              <th>Budget Estimate <br> [2025–2026]</th>
+              <th>Revised Estimate <br> [2025–2026]</th>
+              <th>Budget Estimate <br> [2026–2027]</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let row of tableRows; index as i" class="font_size">
+              <td>{{ i + 1 }}.</td>
+              <td>{{ row.major }}</td>
+              <td>{{ row.subMajor }}</td>
+              <td>{{ row.minor }}</td>
+              <td>{{ row.receiving }}</td>
+              <td>{{ row.subHead }}</td>
+              <td>{{ row.detail }}</td>
+
+              <td><input type="text" class="form-control text-center" [value]="row.acc"
+                  (input)="onValueChange(row, 'acc', $event)"></td>
+
+              <td><input type="text" class="form-control text-center" [value]="row.be1"
+                  (input)="onValueChange(row, 'be1', $event)"></td>
+
+              <td><input type="text" class="form-control text-center" [value]="row.re"
+                  (input)="onValueChange(row, 're', $event)"></td>
+
+              <td><input type="text" class="form-control text-center" [value]="row.be2"
+                  (input)="onValueChange(row, 'be2', $event)"></td>
+
+              <td>
+                <textarea class="form-control font_s" rows="1"
+                  (input)="onValueChange(row, 'remarks', $event)">{{ row.remarks }}</textarea>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8"></div>
+        <div class="col-md-4 text-end">
+          <nav class="mt-3 apple-pagination">
+            <ul class="pagination">
+
+              <!-- First -->
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="changePage(1)">⏮</button>
+              </li>
+
+              <!-- Previous -->
+              <li class="page-item " [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="changePage(currentPage - 1)">‹</button>
+              </li>
+              <!-- Page Numbers -->
+              <li class="page-item" *ngFor="let page of totalPagesArray" [class.active]="page === currentPage">
+                <button class="page-link th" (click)="changePage(page)">
+                  {{ page }}
+                </button>
+              </li>
+
+              <!-- Next -->
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="changePage(currentPage + 1)">›</button>
+              </li>
+
+              <!-- Last -->
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="changePage(totalPages)">⏭</button>
+              </li>
+
+            </ul>
+          </nav>
+        </div>
+        <div class="col-md-5"></div>
+        <div class="col-md-7 text-center">
+          <div class="d-flex align-items-center">
+            <button class="btn btn theme-gradient text-white d-flex align-items-center gap-2 px-2"><i
+                class='bx bx-save'></i>Save</button> &nbsp;
+            <button class="btn btn-danger d-flex align-items-center gap-2 px-2 ms-2"><i
+                class='bx bx-x'></i>Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<button class="scroll-to-top theme-gradient" *ngIf="showScrollTop" (click)="scrollToTop()">
+  ↑
+</button>

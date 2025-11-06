@@ -1,0 +1,154 @@
+/* Sidebar Layout */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #0d47a1; /* Premium Blue */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+/* Header */
+.sidebar-header {
+  padding: 20px;
+  background: #08306b;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h3 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Links */
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  flex: 1;
+}
+
+.nav-links li {
+  margin: 8px 0;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: 0.3s ease;
+}
+
+.nav-links i {
+  font-size: 18px;
+}
+
+/* Hover & Active */
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #90caf9;
+  padding-left: 25px;
+}
+
+.nav-links li.active a {
+  background: rgba(255, 255, 255, 0.2);
+  border-left: 3px solid #fff;
+  font-weight: 600;
+}
+
+/* Footer */
+.sidebar-footer {
+  padding: 15px 20px;
+  background: #08306b;
+}
+
+.sidebar-footer a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #ffebee;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.sidebar-footer a:hover {
+  opacity: 0.8;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 250px;
+  padding: 30px;
+  /* transition: margin-left 0.3s ease; */
+}
+
+/* Collapsed Sidebar (Optional) */
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed .link-text {
+  display: none;
+    opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar.collapsed + .main-content {
+  margin-left: 70px;
+}
+/* Submenu */
+.submenu {
+  display: none;
+  background: #0a3a86;
+  padding-left: 40px;
+  flex-direction: column;
+}
+
+.submenu li a {
+  padding: 8px 20px;
+  font-size: 10px;
+  color: #e3f2fd;
+}
+
+.submenu li a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Show Submenu */
+.submenu.open {
+  display: flex;
+}
+
+/* Rotate Arrow on Open */
+.submenu-item .arrow {
+  margin-left: auto;
+  transition: 0.3s;
+}
+
+.submenu-item .arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Smooth hide text */
+.sidebar .link-text {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.sidebar.collapsed .link-text {
+  opacity: 0;
+  pointer-events: none;
+}

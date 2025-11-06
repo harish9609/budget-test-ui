@@ -1,0 +1,135 @@
+<div class="container mt-2 font_family">
+  <div class="card car_d">
+    <div class="row">
+      <div class="col-md-6 d-none d-md-block">
+        <img src="/login_page_img.jpeg" class="img_si" alt="">
+      </div>
+
+
+      <div class="col-md-6 p-4">
+        <div class="govt-header">
+          <h1>Integrated Financial Management System</h1>
+          <div class="subheading ">
+            <span class="line"></span>
+            <span class="dept-text">Department of Finance, Government of Punjab</span>
+            <span class="line"></span>
+          </div>
+        </div>
+        <form>
+          <div class="mb-2 mt-2 input-group-custom">
+            <label class="form-label required">Username</label>
+            <div class="input-wrapper">
+              <i class='bx bx-user input-icon'></i>
+              <input type="email" class="form-control custom-input" placeholder="Enter Username">
+            </div>
+          </div>
+
+          <div class="mb-2 input-group-custom">
+            <label class="form-label required">Password</label>
+            <div class="input-wrapper">
+              <i class='bx bx-lock-alt input-icon'></i>
+              <input type="password" class="form-control custom-input" placeholder="Enter Password">
+            </div>
+          </div>
+
+          <div class="mb-2 captcha-group input-group-custom">
+            <label class="form-label required">Captcha</label>
+            <div class="captcha-box input-wrapper">
+              <i class='bx bx-shield input-icon'></i>
+              <input type="text" class="form-control custom-input" placeholder="Enter Captcha">
+              <button type="button" class="refresh-btn">
+                <i class='bx bx-refresh'></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-12 text-center">
+            <button class="btn btn-primary w-50 rounded-pill" (click)="gotodash()">
+              <i class='bx bx-log-in-circle'></i> Login
+            </button>
+          </div>
+          <div class="row mt-2">
+
+            <div class="col-md-6">
+              <p class="p_s1 text-primary text-decoration-underline" data-bs-toggle="modal"
+                data-bs-target="#forgotModal" style="cursor:pointer;">
+                Forget Password <i class='bx bxs-lock-open-alt' ></i>
+              </p>
+            </div>
+            <div class="col-md-6">
+              <p class="p_s">ਈ-ਬਜਟ ਸੰਬੰਧੀ ਸਵਾਲ? <a href="https://ifms.punjab.gov.in/etms/login" target="_blank"
+                  class="text-danger"> ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ <i class='bx bx-link-alt'></i></a> </p>
+            </div>
+          </div>
+          <!-- <p>Forget Password</p> -->
+        </form>
+        <marquee style="color:black;" class="font_s" scrolldelay="160" onmouseover="this.stop()"
+          onmouseout="this.start()">
+          <div class="m_top">
+            <strong style="color: darkred;"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+              Important Disclaimer
+              <i class="fa fa-angle-double-right" aria-hidden="true"></i> </strong> Kindly
+            maintain accuracy of data while entering at this website. All actions and data must be
+            in line with
+            instructions issued by
+            <a href="https://finance.punjab.gov.in/home" target="blank" class="ctm-text-color">Department of
+              Finance, Govt. of Punjab
+              <i class="fa fa-external-link" aria-hidden="true"
+                style="color: black !important; font-size: 8px; margin-left: -3px; position: absolute;"></i></a>
+            &nbsp;&nbsp; from time to time. <strong>NIC Punjab or Department of
+              Finance</strong> will not be responsible for any kind of wrong data entry done by
+            the User Department. / <strong style="color: darkred;"><i class="fa fa-exclamation-triangle"
+                aria-hidden="true"></i> ਮਹੱਤਵਪੂਰਨ ਬੇਦਾਅਵਾ
+              <i class="fa fa-angle-double-right" aria-hidden="true"></i> </strong> ਕਿਰਪਾ ਕਰਕੇ ਇਸ
+            ਵੈਬਸਾਈਟ 'ਤੇ ਦਾਖਲ ਹੋਣ ਵੇਲੇ ਡੇਟਾ ਦੀ ਸ਼ੁੱਧਤਾ ਬਣਾਈ ਰੱਖੋ। ਸਾਰੀਆਂ ਕਾਰਵਾਈਆਂ ਅਤੇ ਡੇਟਾ ਪੰਜਾਬ
+            ਸਰਕਾਰ ਦੇ ਵਿੱਤ ਵਿਭਾਗ ਦੁਆਰਾ ਸਮੇਂ-ਸਮੇਂ 'ਤੇ
+            ਜਾਰੀ ਹਦਾਇਤਾਂ ਦੇ ਅਨੁਸਾਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ.
+            <strong>NIC ਪੰਜਾਬ ਜਾਂ ਵਿੱਤ ਵਿਭਾਗ ਦੁਆਰਾ</strong> ਕੀਤੀ ਗਈ ਕਿਸੇ ਵੀ ਕਿਸਮ ਦੀ ਗਲਤ ਡੇਟਾ ਐਂਟਰੀ
+            ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹੋਵੇਗਾ।
+          </div>
+        </marquee>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="row">
+    <div class="col-md-6">
+      <strong class="fs-4"><img src="" class="logo_t"> Government of Punjab, <br> India</strong>
+    </div>
+    <div class="col-md-6 text-end">
+      <p class="font_size">Designed, Developed & Maintained by NIC Punjab <br>
+        Website content managed by <a href="https://finance.punjab.gov.in/" target="_blank" class="text-info"> Department of Finance,
+          Govt. of Punjab,
+          India</a> <br>
+        ਸਾਈਟ ਦੀ ਆਖਰੀ ਵਾਰ ਸਮੀਖਿਆ ਕੀਤੀ ਗਈ ਅਤੇ ਇਸ ਨੂੰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ : Oct 28, 2025 <br>
+        ਇਸ ਸਾਈਟ ਨੂੰ Chrome, Firefox, Safari ਅਤੇ Edge ਦੇ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਵਿੱਚ ਸਭ ਤੋਂ ਵਧੀਆ ਦੇਖਿਆ ਜਾਂਦਾ ਹੈ।
+      </p>
+
+    </div>
+  </div>
+</footer>
+
+
+
+<!-- forget password modal -->
+<div class="modal fade font_family" id="forgotModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content blur-modal-card">
+      <div class="modal-header">
+        <h5 class="modal-title">Reset Password</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="form-label">User Name</label>
+        <input type="email" class="form-control" placeholder="Enter Email">
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary">Reset password</button> <br>
+        <p>Go Back on Login Page? <span class="text-danger"> Click Here</span></p>
+      </div>
+    </div>
+  </div>
+</div>

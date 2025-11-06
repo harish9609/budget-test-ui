@@ -1,0 +1,76 @@
+<nav class="navbar-custom theme-gradient sh">
+  <div class="left-section">
+    <div class="logo">
+      E-Budget  &nbsp; &nbsp;
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#"></a></li>
+      <li><a href="#"></a></li>
+      <i class='bx bx-list-ul fs-4 toggle-icon' (click)="toggle()"></i>
+      <li><a href="#"></a></li>
+    </ul>
+  </div>
+
+  <div class="right-section">
+    <!-- <i class='bx bx-palette fs-4 theme-icon me-5' (click)="openThemeModal()"></i> -->
+    <i class='bx bx-user fs-4 profile-icon'></i>
+  </div>
+</nav>
+
+<!-- ⚙️ Floating Gear Button -->
+<div class="settings-toggle" (click)="openSettings()">
+  <i class='bx bx-cog'></i>
+</div>
+
+<!-- 🎨 Slide Panel -->
+<div class="settings-panel" [class.open]="isSettingsOpen">
+  <div class="settings-header ">
+    <h5 class="chose_clr"><i class='bx bx-cog'></i> Choose Theme Color</h5>
+    <i class='bx bx-x close-icon' (click)="closeSettings()"></i>
+  </div>
+
+  <div class="settings-body">
+
+    <!-- 🎯 Color Options -->
+    <div class="color-grid">
+      <div *ngFor="let theme of themeKeys"
+           class="color-option"
+           [style.background]="getGradient(theme)"
+           [class.active]="currentTheme === theme"
+           (click)="changeTheme(theme)"
+           [title]="theme">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🟣 Overlay -->
+<div class="overlay" *ngIf="isSettingsOpen" (click)="closeSettings()"></div>
+
+<!-- Theme Modal -->
+<!-- <div class="modal fade" #themeModal tabindex="-1" aria-labelledby="themeModalLabel">
+  <div class="modal-dialog modal-dialog-left">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="themeModalLabel">
+          <i class='bx bx-palette me-2'></i>Choose Theme Color
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="color-grid">
+          <div *ngFor="let theme of themeKeys"
+               class="color-option"
+               [style.background]="getGradient(theme)"
+               [class.active]="currentTheme === theme"
+               (click)="changeTheme(theme)"
+               [title]="theme">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ -->

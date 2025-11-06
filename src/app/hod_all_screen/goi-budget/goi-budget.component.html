@@ -1,0 +1,104 @@
+<div class="container-fluid font_family">
+  <div class="card shadow-lg p-4">
+    <div class="row mb-3">
+      <!-- <h5>GOI Budget Preparation</h5> -->
+      <!-- <h5 class="tbl_02 theme-gradient_text theme-text "><i class="fa-solid fa-file"></i>
+        GOI Budget Preparation</h5>
+      <hr> -->
+
+      <div class="gov-page-header">
+  <h2><i class="bx bx-file"></i>  GOI Budget Preparation</h2>
+</div>
+
+      <div class="col-md-3 mb-3">
+        <label class="form-label required">Financial Year</label>
+        <select class="custom-select">
+          <option value="" disabled selected>Financial Year</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label required">Scheme Name</label>
+        <select class="custom-select">
+          <option value="" disabled selected>Scheme Name</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3 mt-2">
+        <br>
+        <div class="d-flex align-items-center">
+          <button class="btn theme-gradient text-white btn-sm d-flex align-items-center gap-2 px-3">
+            <i class='bx bx-search-alt-2 fs-5'></i>
+            <span>Search</span>
+          </button>
+          <button class="btn btn-danger btn-sm text-white d-flex align-items-center gap-2 px-3 ms-2">
+            <i class='bx bx-reset fs-5'></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+      <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle text-center mt-4">
+        <thead>
+          <tr>
+            <th>Demand Code</th>
+            <th>Major Head</th>
+            <th>Sub Major Head</th>
+            <th>Minor Head</th>
+            <th>Sub Head</th>
+            <th>Fiscal Year</th>
+            <th>State/CSS</th>
+            <th>Status</th>
+            <th>Budget Estimate</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of budgetList">
+            <td>{{ item.demandCode }}</td>
+            <td>{{ item.majorHead }}</td>
+            <td>{{ item.subMajorHead }}</td>
+            <td>{{ item.minorHead }}</td>
+            <td>{{ item.subHead }}</td>
+            <td>{{ item.fiscalYear }}</td>
+            <td>{{ item.stateCss }}</td>
+
+            <!-- Status -->
+            <td>{{ item.status }}</td>
+
+            <!-- Buttons Column -->
+            <td>
+
+              <!-- Show Go to Worklist Button if Status = Saved -->
+              <button *ngIf="item.status && item.status.trim().toLowerCase() === 'saved'"
+                class="btn theme-gradient btn-sm d-flex align-items-center justify-content-center gap-1 mx-auto">
+                <i class='bx bx-right-arrow-circle'></i>
+                <span>Go to Worklist</span>
+              </button>
+
+              <!-- Show Create Button if Status = NA -->
+              <button *ngIf="item.status && item.status.trim().toLowerCase() === 'na'" (click)="gotobgtpre()"
+                class="btn theme-gradient btn-sm d-flex align-items-center justify-content-center gap-1 mx-auto">
+                <i class='bx bx-plus'></i>
+                <span>Create</span>
+              </button>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-to-top theme-gradient" *ngIf="showScrollTop" (click)="scrollToTop()">
+  ↑
+</button>
+
+
+

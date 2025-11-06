@@ -1,0 +1,157 @@
+<div class="container-fluid font_family">
+
+  <div class="card p-4">
+    <div class="gov-page-header">
+      <h2><i class="bx bx-file"></i> Budget Estimation Details</h2>
+    </div>
+
+    <div class="col-md-12">
+      <div class="demand-card">
+        <div class="demand-header">
+          <div class="ribbon"></div>
+          <h3>Demand Budget Amounts</h3>
+        </div>
+
+        <div class="demand-content">
+          <div class="item">
+            <label>Total Budget Estimates [2025-2026]:</label>
+            <span>112444495</span>
+          </div>
+
+          <div class="item">
+            <label>Total Revised Estimate [2025-2026]:</label>
+            <span>118792547</span>
+          </div>
+
+          <div class="item">
+            <label>Total Excess (Excluding Salaries):</label>
+            <span>10,83,99,32</span>
+          </div>
+
+          <div class="item">
+            <label>Total Savings (Excluding Salaries):</label>
+            <span>-4,34,71,53</span>
+          </div>
+
+          <div class="item">
+            <label>Total Excess (Salaries):</label>
+            <span>10,84,01,32</span>
+          </div>
+
+          <div class="item">
+            <label>Total Savings (Salaries):</label>
+            <span>-4,49,20,80</span>
+          </div>
+
+          <div class="item">
+            <label>Total Allowed SD:</label>
+            <span>0</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 ">
+        <button class="btn btn-sm theme-gradient d-flex align-items-center gap-2 px-3">
+          <i class='bx bx-comment-add fs-5'></i>
+          <span>New SOE</span>
+        </button>
+      </div>
+      <div class="col-md-6 text-end">
+        (₹ In Thousands)
+
+      </div>
+           <div class="table-responsive mt-4">
+        <table class="table table-bordered align-middle text-center table-striped">
+          <thead class="theme-gradient text-white align-top">
+            <tr>
+              <th rowspan="3">SOE Code with Description</th>
+              <th rowspan="3">Voted/ Charged</th>
+              <th rowspan="3">Accounts <br> [2024–2025]</th>
+              <th rowspan="3">Budget Estimates <br> [2025–2026]</th>
+              <th rowspan="3">Additional Funds <br> [2025–2026]</th>
+              <th rowspan="3">Total Estimates (4+5) <br> [2025–2026]</th>
+              <th rowspan="3">First Six Months Expenditure <br> [2025–2026]</th>
+              <th rowspan="3">Till Date Expenditure of Current Year <br> [2025–2026]</th>
+              <th rowspan="3">Total Bills Presented in the Treasuries Till Date <br> [2025–2026]</th>
+              <th rowspan="3">Proposed Revised Estimates by HOD <br> [2025–2026]</th>
+              <th rowspan="3">Proposed Budget Estimates by HOD <br> [2026–2027]</th>
+              <th rowspan="3">SOE Variation <br> (BE to BE)</th>
+              <th rowspan="3">SOE Variation <br> (RE to BE)</th>
+              <th rowspan="3">Number of Employees</th>
+              <th rowspan="3">Reasons/Pending Liabilities</th>
+            </tr>
+
+          </thead>
+
+          <tbody class="font_size">
+            <tr *ngFor="let row of tableRows; index as i" class="font_size">
+              <td style="width: 12%;">
+                <select class="form-select fnt_sSlct" [(ngModel)]="row.soe">
+                  <option>01: Salaries</option>
+                  <option>02: Wages</option>
+                  <option>09: Repair and Mainten</option>
+                  <option>10: P.O.L of Office Vehicle</option>
+                </select>
+              </td>
+              <td style="width: 12%;">
+                <select class="form-select fnt_sSlct " [(ngModel)]="row.soe">
+                  <option>01: Salaries</option>
+                  <option>02: Wages</option>
+                  <option>09: Repair and Mainten</option>
+                  <option>10: P.O.L of Office Vehicle</option>
+                </select>
+              </td>
+              <td>{{ row.minor }}</td>
+              <td>{{ row.receiving }}</td>
+              <td>{{ row.subHead }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+
+              <td><input type="text" class="form-control text-center font_size" [value]="row.be2"
+                  (input)="onValueChange(row, 'be2', $event)"></td>
+
+              <td><input type="text" class="form-control text-center font_size" [value]="row.be2"
+                  (input)="onValueChange(row, 'be2', $event)"></td>
+
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>
+
+                  {{ row.detail }}
+
+              </td>
+
+              <td>
+                <textarea class="form-control  font_size1" rows="1"
+                  (input)="onValueChange(row, 'remarks', $event)">{{ row.remarks }}</textarea>
+              </td>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="col-md-12 text-center">
+  <button class="btn btn-sm theme-gradient d-inline-flex align-items-center gap-2 px-3 mx-1">
+    <i class='bx bx-save'></i>
+    <span>Save</span>
+  </button>
+
+  <button class="btn btn-sm btn-danger d-inline-flex align-items-center gap-2 px-3 mx-1">
+    <i class='bx bx-x'></i>
+    <span>Cancel</span>
+  </button>
+</div>
+
+  </div>
+</div>
+
+
+
+
+<button class="scroll-to-top theme-gradient" *ngIf="showScrollTop" (click)="scrollToTop()">
+  ↑
+</button>

@@ -1,0 +1,295 @@
+<div class="container-fluid font_family">
+  <div class="card p-4 mt-4 shadow-lg">
+    <div class="row">
+      <div class="gov-page-header">
+        <h2><i class="bx bx-file"></i> Revenue/Capital Budget Preparation </h2>
+      </div>
+
+      <div class="col-md-3 mb-3">
+        <label class="form-label required">Financial Year</label>
+        <select class="custom-select ">
+          <option value="" disabled selected>-- select -- </option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">DemandCode</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Major Head</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Sub Major Head</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Minor Head</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3 mb-3">
+        <label class="form-label required">Sub Head</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Detail Head</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">Budget Form Type</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label required">DemandCode</label>
+        <select class="custom-select">
+          <option value="" disabled selected>-- select --</option>
+          <option value="1">One</option>
+          <option value="2">Two</option>
+          <option value="3">Three</option>
+        </select>
+      </div>
+      <div class="col-md-3 mt-2">
+        <br>
+        <div class="d-flex align-items-center">
+
+          <button class="btn theme-gradient text-white btn-sm d-flex align-items-center gap-2 px-3">
+            <i class='bx bx-search-alt-2 fs-5'></i>
+            <span>Search</span>
+          </button>
+          <button class="btn btn-danger btn-sm text-white d-flex align-items-center gap-2 px-3 ms-2">
+            <i class='bx bx-reset fs-5'></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-4 ">
+
+      <div class="col-md-8" *ngIf="showbtn">
+        <button class="btn btn theme-gradient d-flex align-items-center gap-2 px-3">
+          <i class='bx bx-comment-add fs-5'></i>
+          <span>New SOE</span>
+        </button>
+      </div>
+
+      <div class="col-md-4 mb-2">
+        <input type="text" class="form-control rounded-pill" placeholder="Search By DDO Name / DDO Code" />
+      </div>
+      <div class="col-md-12 text-end font_sithousnd">
+        (₹ In Thousands)
+      </div>
+      <!-- <div class="table-responsive" *ngIf="showTable"> -->
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center table-striped">
+          <thead class="theme-gradient text-white align-top">
+            <tr>
+              <th rowspan="3">SOE Code with Description</th>
+              <th rowspan="3">Voted/ Charged</th>
+              <th rowspan="3">Accounts <br> [2024–2025]</th>
+              <th rowspan="3">Budget Estimates <br> [2025–2026]</th>
+              <th rowspan="3">Additional Funds <br> [2025–2026]</th>
+              <th rowspan="3">Total Estimates (4+5) <br> [2025–2026]</th>
+              <th rowspan="3">First Six Months Expenditure <br> [2025–2026]</th>
+              <th rowspan="3">Till Date Expenditure of Current Year <br> [2025–2026]</th>
+              <th rowspan="3">Total Bills Presented in the Treasuries Till Date <br> [2025–2026]</th>
+              <th rowspan="3">Proposed Revised Estimates by HOD <br> [2025–2026]</th>
+              <th rowspan="3">Proposed Budget Estimates by HOD <br> [2026–2027]</th>
+              <th rowspan="3">SOE Variation <br> (BE to BE)</th>
+              <th rowspan="3">SOE Variation <br> (RE to BE)</th>
+              <th rowspan="3">Number of Employees</th>
+              <th rowspan="3">Reasons/Pending Liabilities</th>
+            </tr>
+
+          </thead>
+
+          <tbody class="font_size">
+            <tr *ngFor="let row of tableRows; index as i" class="font_size">
+              <td style="width: 12%;">
+                <select class="form-select fnt_sSlct" [(ngModel)]="row.soe">
+                  <option>01: Salaries</option>
+                  <option>02: Wages</option>
+                  <option>09: Repair and Mainten</option>
+                  <option>10: P.O.L of Office Vehicle</option>
+                </select>
+              </td>
+              <td style="width: 12%;">
+                <select class="form-select fnt_sSlct " [(ngModel)]="row.soe">
+                  <option>01: Salaries</option>
+                  <option>02: Wages</option>
+                  <option>09: Repair and Mainten</option>
+                  <option>10: P.O.L of Office Vehicle</option>
+                </select>
+              </td>
+              <td>{{ row.minor }}</td>
+              <td>{{ row.receiving }}</td>
+              <td>{{ row.subHead }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+
+              <td><input type="text" class="form-control text-center font_size" [value]="row.be2"
+                  (input)="onValueChange(row, 'be2', $event)"></td>
+
+              <td><input type="text" class="form-control text-center font_size" [value]="row.be2"
+                  (input)="onValueChange(row, 'be2', $event)"></td>
+
+              <td>{{ row.detail }}</td>
+              <td>{{ row.detail }}</td>
+              <td>
+                <a href="javascript:void(0)" (click)="openDetailModal(row)">
+                  {{ row.detail }}
+                </a>
+              </td>
+
+              <td>
+                <textarea class="form-control  font_size1" rows="1"
+                  (input)="onValueChange(row, 'remarks', $event)">{{ row.remarks }}</textarea>
+              </td>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8"></div>
+        <div class="col-md-4 text-end">
+          <nav class="mt-3 apple-pagination">
+            <ul class="pagination">
+
+              <!-- First -->
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="changePage(1)">⏮</button>
+              </li>
+
+              <!-- Previous -->
+              <li class="page-item " [class.disabled]="currentPage === 1">
+                <button class="page-link" (click)="changePage(currentPage - 1)">‹</button>
+              </li>
+
+              <!-- Page Numbers -->
+              <li class="page-item" *ngFor="let page of totalPagesArray" [class.active]="page === currentPage">
+                <button class="page-link th" (click)="changePage(page)">
+                  {{ page }}
+                </button>
+              </li>
+
+              <!-- Next -->
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="changePage(currentPage + 1)">›</button>
+              </li>
+
+              <!-- Last -->
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <button class="page-link" (click)="changePage(totalPages)">⏭</button>
+              </li>
+
+            </ul>
+          </nav>
+        </div>
+        <div class="col-md-5"></div>
+        <div class="col-md-7 text-center">
+          <div class="d-flex align-items-center">
+            <button class="btn btn theme-gradient text-white d-flex align-items-center gap-2 px-2"><i
+                class='bx bx-save'></i>Save</button> &nbsp;
+            <button class="btn btn-danger d-flex align-items-center gap-2 px-2 ms-2"><i
+                class='bx bx-x'></i>Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold">Number of Employees Screen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="border rounded p-3">
+
+          <div class="mb-3 d-flex align-items-center justify-content-between">
+            <label class="fw-semibold">Class 1:</label>
+            <input type="number" class="form-control w-50 text-center">
+          </div>
+
+          <div class="mb-3 d-flex align-items-center justify-content-between">
+            <label class="fw-semibold">Class 2:</label>
+            <input type="number" class="form-control w-50 text-center">
+          </div>
+
+          <div class="mb-3 d-flex align-items-center justify-content-between">
+            <label class="fw-semibold">Class 3:</label>
+            <input type="number" class="form-control w-50 text-center">
+          </div>
+
+          <div class="d-flex align-items-center justify-content-between">
+            <label class="fw-semibold">Class 4:</label>
+            <input type="number" class="form-control w-50 text-center">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer justify-content-end">
+        <button class="btn btn-primary px-4">Update</button>
+        <button class="btn btn-danger px-4" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<button class="scroll-to-top theme-gradient" *ngIf="showScrollTop" (click)="scrollToTop()">
+  ↑
+</button>
